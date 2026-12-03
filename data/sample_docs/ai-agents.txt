@@ -1,0 +1,24 @@
+AI agents and the ReAct pattern
+
+An AI agent is a language model that does more than answer in one shot:
+it plans, calls tools, looks at the results, and decides what to do next.
+The tools are ordinary functions — searching documents, doing arithmetic,
+calling an API — and the model chooses which one to use at each step.
+
+The most common pattern is called ReAct, short for Reasoning + Acting.
+In each step the model writes a Thought (what it is trying to do), then an
+Action (which tool to call), then an Action Input (the argument for that
+tool). The application runs the tool and pastes the result back as an
+Observation. The model reads the observation and takes the next step, until
+it has enough information to give a Final Answer.
+
+Memory makes agents useful over a conversation. The agent keeps the last
+few turns — what the user asked and what it answered — and includes them
+in the prompt, so it can handle follow-up questions like "and what about
+the second one?" without starting from scratch.
+
+The key design rule is to keep the loop bounded: a maximum number of steps
+(five is a sensible default) so a confused agent cannot loop forever. Each
+tool should also be small, safe and well described, because the model can
+only use tools it understands. A calculator tool, for example, should parse
+arithmetic safely instead of running arbitrary code.

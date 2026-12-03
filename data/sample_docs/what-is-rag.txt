@@ -1,0 +1,25 @@
+What is RAG?
+
+RAG stands for Retrieval-Augmented Generation. It is a technique for making
+a large language model answer questions using your own documents, instead of
+only what it learned during training.
+
+It works in two stages. First, retrieval: your documents are split into
+small chunks, each chunk is turned into an embedding vector (a list of
+numbers that captures its meaning), and the vectors are stored in a vector
+database. When you ask a question, the question is embedded the same way
+and the database returns the chunks whose vectors are closest to it — the
+most semantically similar passages.
+
+Second, generation: those retrieved chunks are pasted into the model's
+prompt together with your question. The model then writes an answer based
+on the chunks, and it can cite which chunk each fact came from.
+
+RAG has three big advantages over fine-tuning a model. It is cheap, because
+you never retrain anything. It stays up to date, because adding a document
+is just adding more chunks. And it reduces hallucination, because the model
+is grounded in real text you provided instead of guessing from memory.
+
+The main trade-off is quality of retrieval: if the wrong chunks are
+retrieved, the answer will be wrong too. Good chunking, good embeddings
+and a sensible number of retrieved chunks matter more than a bigger model.

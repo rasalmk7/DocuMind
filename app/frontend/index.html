@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocuMind — RAG + Agent Demo</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <h1>DocuMind</h1>
+    <p class="subtitle">Upload documents, ask questions, watch an agent reason.</p>
+    <p id="status" class="status">Checking status…</p>
+  </header>
+
+  <main>
+    <!-- Upload + document list -->
+    <section class="card">
+      <h2>1. Upload documents</h2>
+      <form id="upload-form">
+        <input type="file" id="file-input" accept=".txt,.md,.pdf" required>
+        <button type="submit">Upload</button>
+      </form>
+      <p id="upload-msg" class="msg"></p>
+      <h3>Documents in the library</h3>
+      <ul id="doc-list"><li>Loading…</li></ul>
+      <button id="clear-btn" class="danger">Clear all documents</button>
+    </section>
+
+    <!-- Chat -->
+    <section class="card">
+      <h2>2. Ask DocuMind</h2>
+      <div class="mode-toggle" role="group" aria-label="Mode">
+        <button id="mode-ask" class="active">Ask (RAG)</button>
+        <button id="mode-agent">Agent (ReAct)</button>
+      </div>
+      <p id="mode-hint" class="hint">
+        Ask mode: retrieves the most relevant chunks, then generates an answer with citations.
+      </p>
+      <div id="chat"></div>
+      <form id="chat-form">
+        <input type="text" id="question-input" placeholder="Ask something about your documents…" autocomplete="off" required>
+        <button type="submit">Send</button>
+      </form>
+      <p class="hint">Try: “What is RAG?” · “How do vector databases work?” · Agent mode: “What is 17 * 6, and what does the doc say about RAG?”</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Local RAG demo — embeddings run on your machine. Generated answers need a free Gemini key (see README).</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

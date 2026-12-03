@@ -1,0 +1,25 @@
+Vector databases
+
+A vector database stores embedding vectors and finds the nearest ones to a
+query vector very fast. Embeddings are lists of numbers — for example 384
+numbers per chunk — produced by an embedding model. Texts with similar
+meaning get vectors that point in similar directions, so "nearest" in
+vector space means "most similar in meaning".
+
+This is called semantic search. Unlike keyword search, it finds relevant
+text even when the words do not overlap. A question about "felines" can
+match a document about "cats", because their embeddings are close.
+
+The usual flow is: embed every chunk of every document once, store the
+vectors together with metadata such as the source filename and the chunk
+index, then at query time embed the question and ask for the top-k nearest
+vectors. The distance between vectors is measured with cosine similarity.
+
+ChromaDB is a small, free, open-source vector database that runs locally.
+It stores its data in a folder on disk, so there is no server to manage
+and no cloud account to set up. That makes it a good choice for learning
+and for demos like DocuMind.
+
+The main limitation of local vector databases is scale: they are perfect
+for thousands of chunks, but for millions of documents you would use a
+managed service instead.

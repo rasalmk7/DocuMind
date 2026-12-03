@@ -1,0 +1,59 @@
+/* DocuMind — simple, readable styling. No framework. */
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  margin: 0; padding: 0 16px 32px;
+  background: #f4f6f8; color: #1a1a1a; line-height: 1.5;
+}
+header { max-width: 860px; margin: 0 auto; padding: 24px 0 8px; }
+h1 { margin: 0; font-size: 2rem; color: #1f3864; }
+.subtitle { margin: 4px 0; color: #555; }
+.status {
+  display: inline-block; padding: 4px 10px; border-radius: 999px;
+  background: #e3eaf6; color: #1f3864; font-size: 0.85rem; font-weight: 600;
+}
+.status.retrieval { background: #fff3cd; color: #664d03; }
+main { max-width: 860px; margin: 0 auto; }
+.card {
+  background: #fff; border: 1px solid #ddd; border-radius: 10px;
+  padding: 20px; margin: 16px 0;
+}
+h2 { margin-top: 0; font-size: 1.2rem; color: #1f3864; }
+h3 { font-size: 1rem; margin-bottom: 6px; }
+button {
+  background: #1f3864; color: #fff; border: none; border-radius: 6px;
+  padding: 8px 16px; font-size: 0.95rem; cursor: pointer;
+}
+button:hover { background: #2c4f8a; }
+button.danger { background: #a33; }
+button.danger:hover { background: #c00; }
+input[type="text"], input[type="file"] {
+  padding: 8px; border: 1px solid #bbb; border-radius: 6px;
+  font-size: 0.95rem;
+}
+#chat-form { display: flex; gap: 8px; margin-top: 12px; }
+#question-input { flex: 1; }
+.mode-toggle { display: flex; gap: 8px; margin-bottom: 8px; }
+.mode-toggle button { background: #e3eaf6; color: #1f3864; }
+.mode-toggle button.active { background: #1f3864; color: #fff; }
+.hint { color: #666; font-size: 0.9rem; }
+.msg { min-height: 1.2em; color: #1f3864; }
+#chat { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.msg-user { align-self: flex-end; background: #1f3864; color: #fff;
+  padding: 8px 12px; border-radius: 12px 12px 4px 12px; max-width: 85%; }
+.msg-bot { align-self: flex-start; background: #eef1f5; padding: 10px 12px;
+  border-radius: 12px 12px 12px 4px; max-width: 95%; white-space: pre-wrap; }
+.note { font-style: italic; color: #664d03; background: #fff3cd;
+  padding: 8px; border-radius: 6px; margin-top: 8px; }
+.sources { margin-top: 10px; }
+.sources h4 { margin: 0 0 4px; font-size: 0.9rem; color: #1f3864; }
+.source { border-left: 3px solid #1f3864; background: #f7f9fc;
+  padding: 6px 10px; margin: 6px 0; font-size: 0.9rem; }
+.source .meta { font-weight: 600; color: #1f3864; }
+.trace { margin-top: 10px; }
+.trace h4 { margin: 0 0 4px; font-size: 0.9rem; color: #1f3864; }
+.step { border: 1px solid #ddd; border-radius: 6px; padding: 8px 10px;
+  margin: 6px 0; font-size: 0.9rem; background: #fff; }
+.step .label { font-weight: 700; color: #1f3864; }
+.step pre { white-space: pre-wrap; margin: 4px 0 0; font-family: inherit; }
+footer { max-width: 860px; margin: 0 auto; color: #777; font-size: 0.85rem; }

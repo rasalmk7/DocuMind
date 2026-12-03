@@ -1,0 +1,25 @@
+Prompt engineering basics
+
+Prompt engineering is the practice of writing inputs to a language model
+so that it gives you better outputs. The model does not know what you want
+unless the prompt says so, so a good prompt is specific about the task, the
+format, and the constraints.
+
+Three techniques cover most cases. First, give the model a role and a clear
+instruction, for example "You are a friendly tutor. Explain this in two
+short paragraphs." Second, show it an example of the output you want —
+this is called few-shot prompting — because one example often teaches the
+format better than a paragraph of description. Third, ask it to think step
+by step before answering; this is called chain-of-thought prompting and it
+improves answers to maths and logic questions.
+
+For RAG systems, the most important prompt skill is grounding: tell the
+model to answer ONLY from the sources you provide, and to say "I don't
+know" when the sources do not contain the answer. Without that instruction,
+the model will happily invent facts. Also ask it to cite its sources, so
+every claim can be checked.
+
+Prompt templates make this reusable. A template is a prompt with
+placeholders, like "Summarise the following text in {{style}} for a
+{{audience}}." The application fills in the placeholders at run time,
+which keeps prompts consistent across users and use cases.
